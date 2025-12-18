@@ -1,0 +1,87 @@
+:root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+}
+
+html {
+
+    scroll-behavior: smooth;
+}
+
+body {
+    color: rgb(var(--foreground-rgb));
+    background: linear-gradient(to bottom,
+            transparent,
+            rgb(var(--background-end-rgb))) rgb(var(--background-start-rgb));
+}
+
+.transition {
+    transition: all ease-in-out 300ms;
+}
+
+.mountain {
+    bottom: calc(-200%);
+    animation: mountain 1000ms forwards;
+}
+
+.mainContent {
+    transform: translateX(-200%);
+    animation: mainContent 1000ms forwards;
+}
+
+.scale {
+    animation: scale 1000ms forwards;
+    animation-timeline: view();
+    animation-range: exit -200px;
+}
+
+.about {
+    background-image: url("../images/about-bg.png");
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.liveMonitor {
+    box-shadow: 0 4px 40px #DC2626;
+}
+
+.contact {
+    background-image: url("../images/contact-bg.png");
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+@keyframes mountain {
+    0% {
+        bottom: calc(-200%);
+    }
+
+    100% {
+        bottom: 0;
+    }
+}
+
+@keyframes mainContent {
+    0% {
+        transform: translateX(-200%);
+    }
+
+    100% {
+        transform: translateX(0%);
+    }
+}
+
+@keyframes scale {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(0);
+    }
+}

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWARE</title>
+  <link href="{{ url_for('static', filename='/styles/style.css') }}" rel="stylesheet" />
+</head>
+
+<body>
+  <nav class="w-full px-20 py-10 flex justify-between items-center">
+    <a href="/">
+      <p class="text-2xl tracking-[2px]">
+        <span>A</span>
+        <span class="text-red-600 tracking-[10px] font-bold">WAR</span>
+        <span>E</span>
+      </p>
+    </a>
+
+    <div class="flex justify-between items-center text-lg gap-10">
+      <ul class="flex justify-between items-center gap-10">
+        <li class="hover:text-red-600">
+          <a href="#home"> Home </a>
+        </li>
+        <li class="hover:text-red-600">
+          <a href="#about"> About Us </a>
+        </li>
+        <li class="hover:text-red-600">
+          <a href="#live"> Live Monitoring </a>
+        </li>
+        <li class="hover:text-red-600">
+          <a href="#contact"> Feedback </a>
+        </li>
+      </ul>
+
+      <a href="#contact">
+        <button class="bg-red-600 hover:bg-white hover:text-red-600 rounded-3xl px-4 py-2 transition">
+          Contact Now
+        </button>
+      </a>
+    </div>
+  </nav>
+
+  <main id="home" class="px-20 flex justify-between h-[90vh] home overflow-hidden">
+    <div class="w-3/5 flex flex-col gap-10 pt-36 mainContent">
+      <p class="text-red-600 text-xl">Welcome to AWARE</p>
+
+      <p class="text-5xl font-bold">
+        <span>Advanced</span>
+        <span class="text-red-600">Radar</span>
+        <span>&</span>
+        <span class="text-red-600">Avalanche</span>
+        <span>Surveillance System</span>
+      </p>
+
+      <p class="text-lg">
+        A revolutionary new system for detecting avalanche victims. Time is
+        critical - survival chances drop below 30% after an hour. AWARE
+        ensures rapid response for higher survival rates.
+      </p>
+
+      <div>
+        <a href="#live">
+          <button class="bg-white hover:bg-red-600 text-red-600 hover:text-white rounded-3xl px-4 py-2 transition">
+            Get Started
+          </button>
+        </a>
+      </div>
+    </div>
+
+    <div></div>
+    <img src="{{ url_for('static', filename='/images/mountain.png') }}" alt="mountain"
+      class="w-[1000px] absolute right-0 mountain">
+  </main>
+
+  <section id="about" class="about px-20 h-[600px] flex justify-between items-center">
+    <div>
+      <img src="{{ url_for('static', filename='/images/about-drone.png') }}" alt="about drone" class="w-96" />
+    </div>
+
+    <div class="flex justify-between items-center">
+      <div class="flex flex-col gap-5">
+        <div class="flex gap-2 w-96">
+          <img src="{{ url_for('static', filename='/images/analyticals.png') }}" alt="" />
+
+          <div class="">
+            <h3 class="text-lg font-bold">Rapid Detection</h3>
+
+            <p>Swiftly locate avalanche victims with precision.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-2 w-96">
+          <img src="{{ url_for('static', filename='/images/monitor.png') }}" alt="" />
+
+          <div class="">
+            <h3 class="text-lg font-bold">Seamless Collaboration</h3>
+
+            <p>
+              Ensuring a continuous and unwavering commitment to saving lives.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-5">
+        <div class="flex gap-2 w-96">
+          <img src="{{ url_for('static', filename='/images/search.png') }}" alt="" />
+
+          <div class="">
+            <h3 class="text-lg font-bold">Lifesaving Revolution</h3>
+
+            <p>
+              lifesaving with cutting-edge thermal & Doppler microwave
+              technology
+            </p>
+          </div>
+        </div>
+
+        <div class="flex gap-2 w-96">
+          <img src="{{ url_for('static', filename='/images/analyticals.png') }}" alt="" />
+
+          <div class="">
+            <h3 class="text-lg font-bold">Dynamic Visualization</h3>
+
+            <p>
+              Real-time tracking and rescue coordination for increased
+              survival rates.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="live" class="min-h-screen px-20 py-5 flex justify-center items-center">
+    <div class="liveMonitor w-full rounded-xl p-6 flex flex-col items-center justify-between gap-5">
+      <h2 class="text-5xl">Live Monitoring</h2>
+
+      <div class="flex justify-between w-full pt-10">
+        <img id="ImageCapture" src="{{ url_for('video_feed') }}" class="w-[600px] h-[500px]" />
+        <iframe src="" allowfullscreen="true" loading="lazy" referrerpolicy="no-referrer-when-downgrade" id="map"
+          class="w-[600px] h-[500px] border-1 border-red-600"></iframe>
+      </div>
+
+      <div class="flex justify-around w-full h-96">
+        <iframe src="https://api2.lidarmill.com/artifacts/7f515801-b0c1-4ba7-addd-4e90c1255004/cloudviewer?single=true"
+          frameborder="0" class="w-full h-full"></iframe>
+      </div>
+
+      <div class="flex justify-around w-full">
+        <div class="flex flex-col justify-center items-center">
+          <img src="http://openweathermap.org/img/wn/04d@2x.png" alt="weather" id="weatherIcon" class="w-52" />
+          <p id="mainWeather" class="text-2xl font-bold">Clouds</p>
+        </div>
+
+        <div class="w-full flex flex-wrap justify-between items-center text-lg font-bold">
+          <div class="flex flex-col h-full justify-around">
+            <p>
+              Sun Rise:
+              <span id="sunRise">07:03:52</span>
+            </p>
+
+            <p>Sun Set: <span id="sunSet">18:13:24</span></p>
+          </div>
+
+          <div class="flex flex-col h-full justify-around">
+            <p>Temp: <span id="temp">17.89</span></p>
+
+            <p>Humidity: <span id="humidity">21</span></p>
+          </div>
+
+          <div class="flex flex-col h-full justify-around">
+            <p>UV Index: <span id="uvi">1.5</span></p>
+
+            <p>Wind Speed: <span id="wind">2.42</span></p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact" class="contact min-h-screen px-20 flex justify-between items-center">
+    <div class="w-2/5 flex flex-col gap-10">
+      <p class="font-bold text-3xl">Feel Free To Send Us Your Feedback</p>
+
+      <p>
+        Your opinion is very much appreciated, and if you would like to
+        suggest us something, please feel free to do so.
+      </p>
+
+      <p class="font-bold text-xl">
+        For any enquiry, Call Us:
+        <img src="" alt="" class="inline" />
+        <a href="tel:09927437711">
+          <span class="font-normal">09927437711</span>
+        </a>
+      </p>
+    </div>
+
+    <div>
+      <form autocomplete="off" class="bg-white px-8 py-4 flex flex-col gap-2 rounded-xl">
+        <div class="flex justify-between w-full gap-2">
+          <input type="text" name="fname" id="fname" placeholder="First Name" autocomplete="off"
+            class="bg-red-600 placeholder:text-white rounded-2xl px-8 py-4 focus:outline-none" />
+
+          <input type="text" name="lname" id="lname" placeholder="Second Name" autocomplete="off"
+            class="bg-red-600 placeholder:text-white rounded-2xl px-8 py-4 focus:outline-none" />
+        </div>
+
+        <input type="email" name="email" id="email" placeholder="Email" autocomplete="off"
+          class="bg-red-600 placeholder:text-white rounded-2xl px-8 py-4 focus:outline-none" />
+
+        <textarea name="message" id="message" cols="30" rows="10" placeholder="Message" autocomplete="off"
+          class="bg-red-600 placeholder:text-white rounded-2xl px-8 py-4 focus:outline-none"></textarea>
+
+        <button type="submit"
+          class="bg-red-600 hover:bg-white hover:text-red-600 border-red-600 border-2 rounded-3xl px-4 py-2 transition">
+          Send Message
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="flex flex-col justify-center items-center py-6">
+    <p>
+      &#169; Copyright Team Aware
+      <script>
+        document.write(new Date().getFullYear());
+      </script>
+      . All Rights Reserved.
+    </p>
+
+    <p>
+      Made with ❤️ by
+      <a href="https://www.linkedin.com/in/shishir-shekhar/" class="text-red-600">
+        Shishir Shekhar
+      </a>
+    </p>
+  </footer>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="{{ url_for('static', filename='/scripts/index.js') }}"></script>
+</body>
+
+</html>
